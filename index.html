@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Subscriber Counter</title>
+</head>
+
+<body style="background:black;color:white;text-align:center">
+
+<h2>YouTube Subscriber Counter</h2>
+
+<input id="cid" placeholder="Paste Channel ID">
+<br><br>
+<button onclick="loadSubs()">Check</button>
+
+<h3 id="out">Subscribers: --</h3>
+
+<script>
+const API_KEY="PASTE_API_KEY_HERE";
+
+async function loadSubs(){
+ let id=document.getElementById("cid").value;
+
+ let res=await fetch(
+ `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${id}&key=${API_KEY}`
+ );
+
+ let data=await res.json();
+
+ if(data.items && data.items.length>0){
+ document.getElementById("out").innerText =
+ "Subscribers: " + data.items[0].statistics.subscriberCount;
+ }else{
+ document.getElementById("out").innerText="Invalid Channel ID";
+ }
+}
+</script>
+
+</body>
+</html>
